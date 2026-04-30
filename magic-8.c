@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
+#include <getopt.h>
 #include <time.h>
 
 /*
@@ -22,25 +23,8 @@
 // default are the original Magic 8 Ball probabilities
 bool usingOriginalProbabilities = true; 
 
-int main(int argc, char* argv[]) {
-    srand(time(NULL));
-
-    if (argc == 2) {
-        if (strcmp("--fair-probabilities", argv[1]) == 0) {
-            usingOriginalProbabilities = false;
-            printf("Fair probabilities mode\n");
-        } else {
-            printf("Warning: Unknown command line argument\n");
-            return 1;
-        }
-    } else if (argc == 1) {
-        ; 
-    } else {
-        printf("Warning: Too many command line arguments\n");
-        return 2;
-    }
-
-    const char *answers[20] = {
+// answer options
+const char *answers[20] = {
         "It is certain.",
         "It is decidedly so.",
         "Without a doubt.",
@@ -63,5 +47,83 @@ int main(int argc, char* argv[]) {
         "Very doubtful."
     };
 
+void printBall();
+
+int main(int argc, char* argv[]) {
+    srand(time(NULL));
+
+    // Either two or four command line arguments possible
+    // Either: ./magic --question "Should I tranfer from Mathematics to Computer Science?"
+    // Or: ./magick --fair-probabilities true --question "Should I tranfer from Mathematics to Computer Science?"
+
+    if (argc == 1) {
+        printf("Usage: ./magic [options] question\n");
+        return 1;
+    }
+
+    int opt;
+
+    struct option long_options[] = {
+        {"help", no_argument, NULL, 'h'},
+        {"fair_probabilities",  required_argument, NULL, 'f'},
+        {0, 0, 0, 0}
+    };
+    
+    while ((opt = getopt_long(argc, argv, "hf:", long_options, NULL)) != -1) {
+        switch (opt) {
+            case 'h':
+                printf("Help selected\n");
+                printf("-h, --help:\t\t\t\tDisplay this message\n");
+                printf("-f, --fair_probabilities [true/false]:\tSet probabilities for replies. Default is false.\n");
+                return 0;
+
+            case 'f':
+                printf("fair_probabilities: %s\n", optarg);
+                if (strcmp("true", optarg) == 0) {
+                    usingOriginalProbabilities = false; 
+                }
+                break;
+            
+            default:
+                return 1;
+        }
+    }
+
+    int question_length = 0;
+    for (int i = optind; i < argc; i++) {
+        question_length += strlen(argv[i]);
+
+        if (i < argc - 1) {
+            question_length += 1; // space between words
+        }
+    }
+    question_length++; // to account for '\0'
+
+    char question[question_length];
+    question[0] = '\0';
+
+    for (int i = optind; i < argc; i++) {
+        strcat(question, argv[i]);
+
+        if (i < argc - 1) {
+            strcat(question, " ");
+        }
+    }
+
+    printf("Question: %s\n", question);
+
+    // printBall();
+
     return 0;
+}
+
+void printBall() {
+    printf("     .------.\n");
+    printf("   .'      //`.\n");
+    printf("  /       //   \\\n");
+    printf(" |       //     :\n");
+    printf(" :      //      |\n");
+    printf("  \\    //      /\n");
+    printf("   `._//    _.'\n");
+    printf("     `\"----\"\'\n");
 }
