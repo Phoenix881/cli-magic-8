@@ -179,7 +179,7 @@ void printBall(int phrase) {
 }
 
 int chooseRandomPhrase() {
-    if (usingOriginalProbabilities == true) 
+    if (usingOriginalProbabilities) 
         return ( rand() % 20 ); // random number from 0 to 19
 
     // For all-reply-types-equally-likely probabilities    
