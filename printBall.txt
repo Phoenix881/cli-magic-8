@@ -1,0 +1,234 @@
+Why this file exists: I decided to keep here code snippets 
+that I may need in the future
+
+// answer options
+const char *answers[20] = {
+        // Positive replies - [0, 9]
+        "It is certain.",
+        "It is decidedly so.",
+        "Without a doubt.",
+        "Yes definitely.",
+        "You may rely on it.",
+        "As I see it, yes.",
+        "Most likely.",
+        "Outlook good.",
+        "Yes.",
+        "Signs point to yes.",
+        // Neutral replies - [10, 14]
+        "Reply hazy, try again.",
+        "Ask again later.",
+        "Better not tell you now.",
+        "Cannot predict now.",
+        "Concentrate and ask again.",
+        // Negative replies - [15, 19]
+        "Don't count on it.",
+        "My reply is no.",
+        "My sources say no.",
+        "Outlook not so good.",
+        "Very doubtful."
+};
+
+void printBall(int phrase) {
+    switch (phrase) {
+        case 0:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |    It is     :\n");
+            printf(" :   certain    |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 1:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |     It is    :\n");
+            printf(" : decidedly so |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 2:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |   Without    :\n");
+            printf(" :   a doubt    |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 3:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |     Yes      :\n");
+            printf(" :  definetily  |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 4:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | You may rely :\n");
+            printf(" :    on it     |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 5:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | As I see it, :\n");
+            printf(" :     yes      |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 6:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |     Most     :\n");
+            printf(" :    likely    |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 7:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |    Outlook   :\n");
+            printf(" :     good     |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 8:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |     Yes      :\n");
+            printf(" :      //      |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 9:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | Signs point  :\n");
+            printf(" :    to yes    |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 10:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |  Reply hazy  :\n");
+            printf(" :   try again  |\n");
+            printf("  \\   later    /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 11:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |  Ask again   :\n");
+            printf(" :    later     |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 12:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |  Better not  :\n");
+            printf(" : tell you now |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 13:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |    Cannot    :\n");
+            printf(" : predict now  |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 14:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | Concentrate  :\n");
+            printf(" :   and ask    |\n");
+            printf("  \\   again    /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 15:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | Don\'t count  :\n");
+            printf(" :    on it     |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 16:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | My reply is  :\n");
+            printf(" :     no       |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 17:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |  My sources  :\n");
+            printf(" :    say no    |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 18:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" | Outlook not  :\n");
+            printf(" :   so good    |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+        case 19:
+            printf("     .------.\n");
+            printf("   .'      //`.\n");
+            printf("  /       //   \\\n");
+            printf(" |     Very     :\n");
+            printf(" :   doubtful   |\n");
+            printf("  \\    //      /\n");
+            printf("   `._//    _.'\n");
+            printf("     `\"----\"\'\n");
+            break;
+    }    
+}
